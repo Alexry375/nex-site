@@ -23,7 +23,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				<h2>Projects</h2>
 				<div class="grid">
 					<a href="/talks/ai-ficionados-5" class="card">
-						<div class="card-icon">🤖</div>
+						<div class="card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r="1.5" fill="currentColor" stroke="none"/><path d="M8.5 3.5l3.5 3.5 3.5-3.5"/><line x1="12" y1="7" x2="12" y2="11"/></svg></div>
 						<h3>Nex</h3>
 						<p>A personal AI assistant running on a Raspberry Pi 5. Reads my emails, manages my calendar, recommends music, reminds me to sleep. All via Telegram.</p>
 						<div class="tags">
@@ -33,7 +33,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 						</div>
 					</a>
 					<div class="card">
-						<div class="card-icon">🧠</div>
+						<div class="card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.2 6H8.2C6.3 13.7 5 11.5 5 9a7 7 0 0 1 7-7z"/><path d="M9 22h6"/><path d="M9 18h6"/><path d="M10 15v3"/><path d="M14 15v3"/></svg></div>
 						<h3>Genius</h3>
 						<p>AI-powered sprint companion for student project teams. Automated standups, retrospectives, and velocity tracking.</p>
 						<div class="tags">
@@ -102,8 +102,11 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.card-icon {
-		font-size: 1.8em;
 		margin-bottom: 0.5em;
+		color: var(--accent);
+	}
+	.card-icon svg {
+		display: block;
 	}
 	.card h3 {
 		margin-bottom: 0.4em;
