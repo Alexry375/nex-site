@@ -1,0 +1,143 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<p class="greeting">Hey, I'm</p>
+				<h1>Alexis <span class="accent">Briend</span></h1>
+				<p class="tagline">ENSEEIHT student. I build AI tools that actually help me live my life.</p>
+			</section>
+
+			<section class="projects">
+				<h2>Projects</h2>
+				<div class="grid">
+					<a href="/talks/ai-ficionados-5" class="card">
+						<div class="card-icon">🤖</div>
+						<h3>Nex</h3>
+						<p>A personal AI assistant running on a Raspberry Pi 5. Reads my emails, manages my calendar, recommends music, reminds me to sleep. All via Telegram.</p>
+						<div class="tags">
+							<span class="tag">Claude Code</span>
+							<span class="tag">Pi 5</span>
+							<span class="tag">Telegram</span>
+						</div>
+					</a>
+					<div class="card">
+						<div class="card-icon">🧠</div>
+						<h3>Genius</h3>
+						<p>AI-powered sprint companion for student project teams. Automated standups, retrospectives, and velocity tracking.</p>
+						<div class="tags">
+							<span class="tag">Next.js</span>
+							<span class="tag">AI agents</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="recent">
+				<h2>Latest talk</h2>
+				<a href="/talks/ai-ficionados-5" class="card talk-card">
+					<div class="talk-meta">
+						<span class="tag">AI-ficionados #5</span>
+						<span class="date">April 8, 2026</span>
+					</div>
+					<h3>Nex — A personal AI assistant on a Raspberry Pi 5</h3>
+					<p>How I turned Claude Code's CLI into a full personal assistant using stdin/stdout, running 24/7 on a $80 board.</p>
+				</a>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.hero {
+		padding: 4em 0 3em;
+	}
+	.greeting {
+		color: var(--text-dim);
+		font-size: 1.1em;
+		margin-bottom: 0.3em;
+	}
+	.hero h1 {
+		font-size: 3.5em;
+		margin-bottom: 0.3em;
+	}
+	.accent { color: var(--accent); }
+	.tagline {
+		color: var(--text-dim);
+		font-size: 1.2em;
+		max-width: 500px;
+	}
+
+	.projects, .recent {
+		margin-top: 3em;
+	}
+	.projects h2, .recent h2 {
+		font-size: 1.2em;
+		color: var(--text-dim);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		margin-bottom: 1em;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+	}
+	@media (max-width: 720px) {
+		.grid { grid-template-columns: 1fr; }
+		.hero h1 { font-size: 2.5em; }
+	}
+
+	.card-icon {
+		font-size: 1.8em;
+		margin-bottom: 0.5em;
+	}
+	.card h3 {
+		margin-bottom: 0.4em;
+		font-size: 1.2em;
+	}
+	.card p {
+		color: var(--text-dim);
+		font-size: 0.9em;
+		margin-bottom: 0.8em;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+	}
+
+	.talk-card {
+		display: block;
+	}
+	.talk-meta {
+		display: flex;
+		align-items: center;
+		gap: 1em;
+		margin-bottom: 0.8em;
+	}
+	.date {
+		color: var(--text-muted);
+		font-size: 0.85em;
+	}
+	.talk-card h3 {
+		margin-bottom: 0.3em;
+	}
+	.talk-card p {
+		color: var(--text-dim);
+		font-size: 0.9em;
+	}
+</style>

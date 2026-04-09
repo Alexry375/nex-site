@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nex — AI-ficionados #5</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root { --r-main-font: 'Space Grotesk', sans-serif; --r-heading-font: 'Space Grotesk', sans-serif; --r-code-font: 'JetBrains Mono', monospace; }
+  .reveal { font-family: var(--r-main-font); }
+  .reveal h1, .reveal h2, .reveal h3 { font-family: var(--r-heading-font); font-weight: 700; text-transform: none; }
+  .reveal h1 { font-size: 2.8em; }
+  .reveal h2 { font-size: 1.8em; }
+  .reveal code { font-family: var(--r-code-font); background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 4px; font-size: 0.85em; }
+  .reveal .slides section { text-align: left; }
+  .reveal .slides section.center { text-align: center; }
+  .accent { color: #7c6aef; }
+  .dim { color: #666; }
+  .big { font-size: 2.5em; font-weight: 700; line-height: 1.2; }
+  .medium { font-size: 1.4em; line-height: 1.6; }
+  .small { font-size: 0.7em; color: #888; }
+  .emoji { font-size: 1.3em; }
+  .stack { display: flex; flex-direction: column; gap: 0.6em; }
+  .stack-h { display: flex; gap: 2em; align-items: center; }
+  .pill { background: rgba(124,106,239,0.15); border: 1px solid rgba(124,106,239,0.3); padding: 8px 16px; border-radius: 8px; font-size: 0.9em; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+  .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2em; }
+  .card h3 { margin: 0 0 0.4em 0; font-size: 1em; color: #7c6aef; }
+  .card p { margin: 0; font-size: 0.8em; color: #ccc; }
+  .reveal .progress { color: #7c6aef; }
+  .bar { height: 6px; border-radius: 3px; background: #7c6aef; margin: 4px 0; }
+  .terminal { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 1em 1.2em; font-family: var(--r-code-font); font-size: 0.65em; color: #e6edf3; line-height: 1.7; }
+  .terminal .prompt { color: #7c6aef; }
+  .terminal .comment { color: #484f58; }
+  .arch-box { background: rgba(124,106,239,0.08); border-left: 3px solid #7c6aef; padding: 0.8em 1em; border-radius: 0 8px 8px 0; font-family: var(--r-code-font); font-size: 0.7em; line-height: 1.8; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1. TITLE -->
+<section class="center" data-background-gradient="radial-gradient(ellipse at center, #1a1333 0%, #0a0a0a 70%)">
+  <h1><span class="accent">Nex</span></h1>
+  <p class="medium" style="color:#aaa">Un assistant personnel qui tourne sur un Raspberry Pi 5</p>
+  <br>
+  <p class="dim">Alexis Briend — AI-ficionados #5</p>
+</section>
+
+<!-- 2. CONTEXT -->
+<section>
+  <h2>Le point de départ</h2>
+  <div class="stack" style="margin-top:1em">
+    <p class="medium">🔒 OpenClaw → <span class="accent">interdit par Anthropic</span></p>
+    <p class="medium">💸 API Claude → <span class="accent">trop cher</span></p>
+    <p class="medium">💻 Claude Code → <span class="accent">$100/mois, illimité*</span></p>
+  </div>
+  <p class="small" style="margin-top:2em">* avec un abonnement Max</p>
+</section>
+
+<!-- 3. PROBLEM -->
+<section class="center">
+  <p class="big">Comment transformer un <span class="accent">CLI</span><br>en <span class="accent">assistant personnel</span> ?</p>
+</section>
+
+<!-- 4. STDIN/STDOUT -->
+<section>
+  <h2>La clé : <code>stdin</code> / <code>stdout</code></h2>
+  <div class="terminal" style="margin-top:1em">
+    <span class="prompt">$</span> claude \<br>
+    &nbsp;&nbsp;--input-format <span class="accent">stream-json</span> \<br>
+    &nbsp;&nbsp;--output-format <span class="accent">stream-json</span> \<br>
+    &nbsp;&nbsp;--permission-mode bypassPermissions<br><br>
+    <span class="comment"># ← JSON in, JSON out. C'est tout.</span>
+  </div>
+</section>
+
+<!-- 5. ARCHITECTURE -->
+<section>
+  <h2>Architecture</h2>
+  <div class="arch-box" style="margin-top:0.8em">
+Raspberry Pi 5 (8 Go, ARM64)
+├── <span class="accent">Bridge</span>    Python + Claude Code subprocess
+│   ├── Telegram bot (@nex_cc_bot)
+│   ├── Cron scheduler
+│   └── API REST (calendar, mails, rappels)
+├── <span class="accent">Frontend</span>  Next.js (dashboard web)
+├── <span class="accent">Backup</span>   2ème bot Telegram indépendant
+└── <span class="accent">Voice</span>    App Android → Groq Whisper
+  </div>
+</section>
+
+<!-- 6. TELEGRAM -->
+<section>
+  <h2>UI = <span class="accent">Telegram</span></h2>
+  <div class="stack" style="margin-top:1em">
+    <p class="medium">Pas de webapp complexe à maintenir</p>
+    <p class="medium">Commandes slash, vocaux, fichiers, photos</p>
+    <p class="medium">Notifications natives</p>
+    <p class="medium">Fonctionne partout — même au lit</p>
+  </div>
+</section>
+
+<!-- 7. CONNECTED SOURCES -->
+<section>
+  <h2>Ce qu'il voit</h2>
+  <div class="grid-3" style="margin-top:0.8em">
+    <div class="card"><h3>📬 Gmail</h3><p>191 mails</p></div>
+    <div class="card"><h3>📅 Calendar</h3><p>230 events</p></div>
+    <div class="card"><h3>📝 Obsidian</h3><p>919 notes</p></div>
+    <div class="card"><h3>🧠 Bubbles</h3><p>2700+ items</p></div>
+    <div class="card"><h3>🎵 YT Music</h3><p>50 playlists</p></div>
+    <div class="card"><h3>🎤 Voix</h3><p>Groq Whisper</p></div>
+  </div>
+</section>
+
+<!-- 8. FEATURES -->
+<section>
+  <h2>Ce qu'il fait</h2>
+  <div class="stack" style="margin-top:0.8em">
+    <p>⏰ Rappels proactifs (cron + calendrier)</p>
+    <p>📧 Lit les mails + rédige les réponses (envoi manuel)</p>
+    <p>🎵 Recommande de la musique (CLAP embeddings)</p>
+    <p>🔍 Recherche dans toute ma vie numérique</p>
+    <p>🛠️ Déploie son propre code</p>
+    <p>🔄 Se relève tout seul (NexSecondary)</p>
+  </div>
+</section>
+
+<!-- 9. COST -->
+<section class="center">
+  <p class="big"><span class="accent">~$1 400</span>/semaine</p>
+  <p class="medium" style="color:#aaa; margin-top:0.5em">en tokens consommés</p>
+  <p class="medium" style="margin-top:1.5em">Facturé : <span class="accent">$200/mois</span></p>
+  <p class="small" style="margin-top:0.5em">Le plan à $100/mois suffisait amplement</p>
+</section>
+
+<!-- 10. SELF-HOSTING -->
+<section class="center" data-background-gradient="radial-gradient(ellipse at center, #1a1333 0%, #0a0a0a 70%)">
+  <p class="big">Tout tourne sur un <span class="accent">Pi 5</span></p>
+  <p class="medium" style="color:#aaa; margin-top:0.5em">Pas de cloud. Mes données restent chez moi.</p>
+</section>
+
+<!-- 11. END -->
+<section class="center">
+  <h1><span class="accent">Nex</span></h1>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  controls: true,
+  progress: true,
+  center: true,
+  transition: 'fade',
+  transitionSpeed: 'fast',
+  width: 1280,
+  height: 720
+});
+</script>
+</body>
+</html>
