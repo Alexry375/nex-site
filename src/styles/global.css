@@ -2,15 +2,13 @@
 
 :root {
   --accent: #7c6aef;
-  --accent-light: #9d8ff2;
-  --accent-dark: #5b4bc7;
-  --bg: #0a0a0f;
-  --bg-card: #12121a;
-  --bg-card-hover: #1a1a25;
-  --border: rgba(124, 106, 239, 0.15);
-  --text: #e6e6e6;
-  --text-dim: #888;
-  --text-muted: #555;
+  --accent-light: #5b4bc7;
+  --bg: #ffffff;
+  --bg-card: #f7f7f8;
+  --border: #e5e5e5;
+  --text: #1a1a1a;
+  --text-dim: #666;
+  --text-muted: #999;
   --font-body: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -35,15 +33,11 @@ main {
   padding: 2em 1em;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
   margin: 0 0 0.5rem 0;
-  color: var(--text);
   line-height: 1.2;
   font-weight: 700;
 }
-h1 { font-size: 2.8em; }
-h2 { font-size: 1.8em; }
-h3 { font-size: 1.4em; }
 
 a {
   color: var(--accent);
@@ -54,81 +48,17 @@ a:hover { color: var(--accent-light); }
 
 p { margin-bottom: 1em; }
 
-code {
-  font-family: var(--font-mono);
-  padding: 2px 8px;
-  background: rgba(124, 106, 239, 0.1);
-  border-radius: 4px;
-  font-size: 0.85em;
-}
-
-pre {
-  padding: 1.5em;
-  border-radius: 8px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  overflow-x: auto;
-}
-pre > code {
-  all: unset;
-  font-family: var(--font-mono);
-}
-
-blockquote {
-  border-left: 3px solid var(--accent);
-  padding: 0 0 0 1em;
-  margin: 0;
-  color: var(--text-dim);
-}
-
-hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 2em 0;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-/* Cards */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5em;
-  transition: all 0.2s;
-}
-.card:hover {
-  background: var(--bg-card-hover);
-  border-color: rgba(124, 106, 239, 0.3);
-  transform: translateY(-2px);
-}
-
-/* Tag pills */
 .tag {
   display: inline-block;
-  background: rgba(124, 106, 239, 0.1);
-  border: 1px solid var(--border);
+  background: rgba(124, 106, 239, 0.08);
+  border: 1px solid rgba(124, 106, 239, 0.2);
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.75em;
-  color: var(--accent-light);
+  color: var(--accent);
 }
 
 @media (max-width: 720px) {
   body { font-size: 16px; }
   main { padding: 1em; }
-  h1 { font-size: 2em; }
-}
-
-.sr-only {
-  position: absolute !important;
-  height: 1px; width: 1px;
-  overflow: hidden;
-  clip: rect(1px, 1px, 1px, 1px);
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

@@ -1,146 +1,82 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 ---
 
 <!doctype html>
 <html lang="fr">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_TITLE} description="Slides from AI-ficionados #5 — Nex, a personal AI assistant on a Raspberry Pi 5." />
 	</head>
 	<body>
-		<Header />
 		<main>
-			<section class="hero">
-				<p class="greeting">Hey, I'm</p>
-				<h1>Alexis <span class="accent">Briend</span></h1>
-				<p class="tagline">ENSEEIHT student. I build AI tools that actually help me live my life.</p>
-			</section>
+			<div class="header">
+				<span class="tag">AI-ficionados #5</span>
+				<span class="date">8 avril 2026 — Toulouse, Le 7bis</span>
+			</div>
+			<h1>Nex</h1>
+			<p class="subtitle">A personal AI assistant on a Raspberry Pi 5</p>
+			<p class="author">Alexis Briend</p>
 
-			<section class="projects">
-				<h2>Projects</h2>
-				<div class="grid">
-					<a href="/talks/ai-ficionados-5" class="card">
-						<div class="card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r="1.5" fill="currentColor" stroke="none"/><path d="M8.5 3.5l3.5 3.5 3.5-3.5"/><line x1="12" y1="7" x2="12" y2="11"/></svg></div>
-						<h3>Nex</h3>
-						<p>A personal AI assistant running on a Raspberry Pi 5. Reads my emails, manages my calendar, recommends music, reminds me to sleep. All via Telegram.</p>
-						<div class="tags">
-							<span class="tag">Claude Code</span>
-							<span class="tag">Pi 5</span>
-							<span class="tag">Telegram</span>
-						</div>
-					</a>
-					<div class="card">
-						<div class="card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.2 6H8.2C6.3 13.7 5 11.5 5 9a7 7 0 0 1 7-7z"/><path d="M9 22h6"/><path d="M9 18h6"/><path d="M10 15v3"/><path d="M14 15v3"/></svg></div>
-						<h3>Genius</h3>
-						<p>AI-powered sprint companion for student project teams. Automated standups, retrospectives, and velocity tracking.</p>
-						<div class="tags">
-							<span class="tag">Next.js</span>
-							<span class="tag">AI agents</span>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section class="recent">
-				<h2>Latest talk</h2>
-				<a href="/talks/ai-ficionados-5" class="card talk-card">
-					<div class="talk-meta">
-						<span class="tag">AI-ficionados #5</span>
-						<span class="date">April 8, 2026</span>
-					</div>
-					<h3>Nex — A personal AI assistant on a Raspberry Pi 5</h3>
-					<p>How I turned Claude Code's CLI into a full personal assistant using stdin/stdout, running 24/7 on a $80 board.</p>
-				</a>
-			</section>
+			<div class="slides-container">
+				<iframe src="/nex-site/slides/index.html" title="Slides" allowfullscreen></iframe>
+			</div>
+			<p class="hint">Flèches pour naviguer. <a href="/nex-site/slides/index.html" target="_blank">Plein écran &rarr;</a></p>
 		</main>
-		<Footer />
 	</body>
 </html>
 
 <style>
-	.hero {
-		padding: 4em 0 3em;
+	main {
+		padding-top: 4em;
 	}
-	.greeting {
-		color: var(--text-dim);
-		font-size: 1.1em;
-		margin-bottom: 0.3em;
-	}
-	.hero h1 {
-		font-size: 3.5em;
-		margin-bottom: 0.3em;
-	}
-	.accent { color: var(--accent); }
-	.tagline {
-		color: var(--text-dim);
-		font-size: 1.2em;
-		max-width: 500px;
-	}
-
-	.projects, .recent {
-		margin-top: 3em;
-	}
-	.projects h2, .recent h2 {
-		font-size: 1.2em;
-		color: var(--text-dim);
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		margin-bottom: 1em;
-	}
-
-	.grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1em;
-	}
-	@media (max-width: 720px) {
-		.grid { grid-template-columns: 1fr; }
-		.hero h1 { font-size: 2.5em; }
-	}
-
-	.card-icon {
-		margin-bottom: 0.5em;
-		color: var(--accent);
-	}
-	.card-icon svg {
-		display: block;
-	}
-	.card h3 {
-		margin-bottom: 0.4em;
-		font-size: 1.2em;
-	}
-	.card p {
-		color: var(--text-dim);
-		font-size: 0.9em;
-		margin-bottom: 0.8em;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4em;
-	}
-
-	.talk-card {
-		display: block;
-	}
-	.talk-meta {
+	.header {
 		display: flex;
 		align-items: center;
 		gap: 1em;
-		margin-bottom: 0.8em;
+		margin-bottom: 1em;
 	}
 	.date {
 		color: var(--text-muted);
 		font-size: 0.85em;
 	}
-	.talk-card h3 {
-		margin-bottom: 0.3em;
+	h1 {
+		font-size: 3em;
+		margin-bottom: 0.1em;
 	}
-	.talk-card p {
+	.subtitle {
 		color: var(--text-dim);
-		font-size: 0.9em;
+		font-size: 1.2em;
+		margin-bottom: 0.2em;
+	}
+	.author {
+		color: var(--text-muted);
+		font-size: 0.95em;
+		margin-bottom: 2em;
+	}
+
+	.slides-container {
+		position: relative;
+		width: 100%;
+		padding-bottom: 56.25%;
+		border-radius: 12px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+	}
+	.slides-container iframe {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+
+	.hint {
+		color: var(--text-muted);
+		font-size: 0.85em;
+		text-align: center;
+		margin-top: 1em;
 	}
 </style>
